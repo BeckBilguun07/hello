@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Merry Christmas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ❄️ Snow -->
+<div id="snow-container"></div>
+
+<!-- 🎶 Main Music -->
+<audio id="bg-music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+
+  <!-- ✨ Lights -->
+  <div class="lights">
+    <span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span>
+  </div>
+
+  <h1>🎄 Merry Christmas 🎄</h1>
+  <h2>Dear Mary & Neil</h2>
+
+  <!-- 🎅 Santa / Tree -->
+  <div class="santa">🎅 🎄 🎅</div>
+
+  <!-- 🎁 Gift -->
+  <button class="gift" onclick="openGift()">🎄 Click me ❤️</button>
+  
+  <p style="font-size:12px;opacity:0.6;">🔊 Click anywhere to enable music</p>
+</div>
+
+<!-- 💌 Gift Popup -->
+<div id="popup" class="popup">
+  <div class="popup-content">
+    <h2>❤️ From Bilguun ❤️</h2>
+    <p id="typing"></p>
+    <button onclick="closeGift()">Close</button>
+  </div>
+</div>
+
+<!-- 🎥 Special Video Button -->
+<button id="specialBtn">🎥 Click here if you want something fun</button>
+
+<!-- Special Video Popup -->
+<div id="specialPopup" class="special-popup">
+  <span class="close" onclick="closeSpecialVideo()">✖</span>
+  
+  <!-- Centered video -->
+  <div class="video-wrapper">
+    <video id="specialVideo" muted autoplay loop></video>
+  </div>
+  
+  <!-- Optional bottom message -->
+  <p id="specialBottom">Me dancing 😉💃🎄❄️✨🎶❤️</p>
+</div>
+
+<script>
+/* ❄️ Realistic Snow + Golden Sparkles */
+const snowContainer = document.getElementById("snow-container");
+const totalFlakes = 100;
+
+for (let i = 0; i < totalFlakes; i++) {
+  const snow = document.createElement("div");
+  snow.className = "snowflake";
+  snow.style.left = Math.random() * 100 + "vw";
+  snow.style.animationDuration = 5 + Math.random() * 10 + "s";
+  snow.style.opacity = Math.random();
+  snow.style.fontSize = 8 + Math.random() * 18 + "px";
+
+  if (Math.random() < 0.15) {
+    snow.style.color = "gold";
+    snow.style.textShadow = "0 0 6px gold, 0 0 12px gold";
+    snow.innerHTML = "✨";
+  } else if (0.3 > Math.random() > 0.15){
+    snow.style.color = "red";
+    snow.innerHTML = "💖";
+  } else {
+    snow.style.color = "white";
+    snow.innerHTML = "❄";
+  }
+
+  snowContainer.appendChild(snow);
+}
+
+/* ⌨️ Gift Popup */
+const message = `Dear Neil & Mary,
+
+Even though I’m back in Mongolia now, I want you to know how much I appreciate your kindness and warmth during my exchange year. You both made me feel so welcome and cared for, it truly made my experience unforgettable. Every laugh, conversation, and meal we shared will always stay in my heart.
+
+Thank you also for the beautiful family portrait again, it means so much to me and I will always cherish it.
+
+With lots of gratitude and love ❤️`;
+
+function openGift() {
+  document.getElementById("popup").style.display = "flex";
+  document.getElementById("typing").innerText = message;
+}
+
+function closeGift() {
+  document.getElementById("popup").style.display = "none";
+}
+
+/* 🎶 Main Music Fade-In */
+const music = document.getElementById("bg-music");
+music.volume = 0;
+let started = false;
+
+function fadeInMusic() {
+  if (started) return;
+  started = true;
+  music.play();
+  let volume = 0;
+  const fade = setInterval(() => {
+    if (volume < 0.6) {
+      volume += 0.02;
+      music.volume = volume;
+    } else {
+      clearInterval(fade);
+    }
+  }, 200);
+}
+
+document.addEventListener("click", fadeInMusic, { once: true });
+document.addEventListener("touchstart", fadeInMusic, { once: true });
+
+/* 🎥 Special Video Button + Music */
+const specialBtn = document.getElementById("specialBtn");
+const specialPopup = document.getElementById("specialPopup");
+const specialVideo = document.getElementById("specialVideo");
+
+let specialMusic = new Audio("specialMusic.mp3");
+specialMusic.loop = true;
+specialMusic.volume = 0.5;
+
+specialBtn.addEventListener("click", () => {
+  music.pause();
+  specialMusic.pause();
+  specialMusic.currentTime = 0;
+
+  specialVideo.src = "specialVideo.mp4";
+  specialVideo.muted = true;
+  specialVideo.play();
+
+  specialMusic.play();
+  specialPopup.classList.add("show");
+});
+
+function closeSpecialVideo() {
+  specialPopup.classList.remove("show");
+  specialVideo.pause();
+  specialVideo.src = "";
+
+  specialMusic.pause();
+  specialMusic.currentTime = 0;
+
+  music.play();
+}
+</script>
+</body>
+</html>
